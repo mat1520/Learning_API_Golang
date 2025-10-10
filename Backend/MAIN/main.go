@@ -58,6 +58,8 @@ func main() {
 	r.PUT("/empleados/:id", updateEmpleado)
 	r.DELETE("/empleados/:id", deleteEmpleado)
 
+	r.POST("/Login", login)
+
 	fmt.Println("Server running on http://localhost:8080")
 	if err := r.Run(":8080"); err != nil {
 		fmt.Println("Failed to run server:", err)
@@ -900,4 +902,28 @@ func deleteEmpleado(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{"message": "Empleado deleted successfully"})
+}
+
+func login(c *gin.Context) {
+	var input stucts.LoginInput
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	database := db.GetDB()
+	var empleado stucts.Empleados
+	err := database.QueryRow("SELECT id, nombre, apellido, email, telefono, posicion FROM empleados WHERE email = ? AND password = ?", input.Email, input.Password).
+		Scan(&empleado.ID, &empleado.Nombre, &empleado.Apellido, &empleado.Email, &empleado.Telefono, &empleado.Posicion)
+
+	if err != nil {
+		if err == sql.ErrNoRows {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})
+		} else {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error fetching empleado: " + err.Error()})
+		}
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Login successful", "data": empleado})
 }

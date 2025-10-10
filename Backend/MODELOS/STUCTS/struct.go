@@ -93,3 +93,22 @@ type EmpleadosInput struct {
 	Telefono string `json:"telefono" binding:"required"`
 	Posicion string `json:"posicion" binding:"required"`
 }
+
+type LoginInput struct {
+	Email    string `json:"email" binding:"required,email"`
+	Password string `json:"password" binding:"required"`
+}
+
+type LoginResponse struct {
+	Token string `json:"token"`
+}
+
+type ErrorResponse struct {
+	Message string `json:"message"`
+}
+type SuccessResponse struct {
+	Message string `json:"message"`
+}
+type EmpleadoResponse struct {
+	Data Empleados `json:"data"`
+}
