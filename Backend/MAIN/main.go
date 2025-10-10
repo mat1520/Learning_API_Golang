@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	db "API_REST_GO/DB"
-	stucts "API_REST_GO/MODELOS/STUCTS"
+	stucts "Backend/MODELOS/STRUCTS"
 
 	"github.com/gin-gonic/gin"
 )
