@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"net/http"
 
-	db "API_REST_GO/DB"
-	stucts "Backend/MODELOS/STRUCTS"
+	stucts "github.com/mat1520/Learning_API_Golang/Backend/MODELOS/STUCTS"
+	db "github.com/mat1520/Learning_API_Golang/DB"
 
 	"github.com/gin-gonic/gin"
 )
