@@ -57,19 +57,42 @@ func createTables() {
 		FOREIGN KEY(producto_id) REFERENCES productos(id)
 	);`
 
+	createComprasTable := `CREATE TABLE IF NOT EXISTS compras (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		proveedor_id INTEGER NOT NULL,
+		producto_id INTEGER NOT NULL,
+		cantidad INTEGER NOT NULL CHECK(cantidad > 0),
+		total REAL NOT NULL,
+		FOREIGN KEY(proveedor_id) REFERENCES proveedores(id),
+		FOREIGN KEY(producto_id) REFERENCES productos(id)
+	);`
+
+	createEmpleadosTable := `CREATE TABLE IF NOT EXISTS empleados (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		nombre TEXT NOT NULL,
+		apellido TEXT NOT NULL,
+		email TEXT NOT NULL UNIQUE,
+		telefono TEXT NOT NULL,
+		posicion TEXT NOT NULL
+	);`
+
 	statements := []string{
 		createClientesTable,
 		createProveedoresTable,
 		createProductosTable,
 		createVentasTable,
+		createComprasTable,
+		createEmpleadosTable,
 	}
 
 	for _, stmt := range statements {
 		_, err := db.Exec(stmt)
 		if err != nil {
 			log.Fatalf("Error creating table: %v", err)
+
 		}
 	}
+
 }
 
 func GetDB() *sql.DB {
