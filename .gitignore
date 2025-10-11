@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+logs/
+*.log
+pnpm-debug.log*
+yarn-debug.log*p
+*.userm
+*.userosscache
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?p
+.vscode/
+.idea/
