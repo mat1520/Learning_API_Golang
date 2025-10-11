@@ -35,7 +35,7 @@ const Layout = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-purple-50 to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-teal-50 to-cyan-50">
       {sidebarOpen && (
         <div className="fixed inset-0 flex z-40 lg:hidden animate-fadeIn">
           <div className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm" onClick={() => setSidebarOpen(false)}></div>
@@ -52,10 +52,10 @@ const Layout = ({ children }) => {
             
             <div className="flex-1 h-0 pt-5 pb-4 overflow-y-auto">
               <div className="flex-shrink-0 flex items-center px-4 mb-6">
-                <div className="bg-gradient-to-r from-purple-600 to-indigo-600 p-2 rounded-xl">
+                <div className="bg-gradient-to-r from-[#019391] to-[#00dfc3] p-2 rounded-xl shadow-lg">
                   <Sparkles className="h-6 w-6 text-white" />
                 </div>
-                <span className="ml-3 text-xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">Business Manager</span>
+                <span className="ml-3 text-xl font-bold bg-gradient-to-r from-[#019391] to-[#00dfc3] bg-clip-text text-transparent">Business Manager</span>
               </div>
               <nav className="mt-5 px-2 space-y-2">
                 {navigation.map((item) => {
@@ -66,8 +66,8 @@ const Layout = ({ children }) => {
                       to={item.href}
                       className={`${
                         isActive
-                          ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg'
-                          : 'text-gray-700 hover:bg-purple-50'
+                          ? 'bg-gradient-to-r from-[#019391] to-[#00dfc3] text-white shadow-lg'
+                          : 'text-gray-700 hover:bg-teal-50'
                       } group flex items-center px-4 py-3 text-base font-medium rounded-xl transition-all transform hover:translate-x-2`}
                     >
                       <item.icon className="mr-3 h-6 w-6" />
@@ -81,9 +81,9 @@ const Layout = ({ children }) => {
         </div>
       )}
 
-      <div className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white/80 backdrop-blur-xl border-r border-purple-100 shadow-xl">
+      <div className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white/80 backdrop-blur-xl border-r border-teal-100 shadow-xl">
         <div className="flex-1 flex flex-col min-h-0">
-          <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gradient-to-r from-purple-600 to-indigo-600">
+          <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gradient-to-r from-[#019391] to-[#00dfc3]">
             <Sparkles className="h-8 w-8 text-white" />
             <span className="ml-3 text-xl font-bold text-white">Business Manager</span>
           </div>
@@ -97,8 +97,8 @@ const Layout = ({ children }) => {
                     to={item.href}
                     className={`${
                       isActive
-                        ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg scale-105'
-                        : 'text-gray-700 hover:bg-purple-50 hover:text-purple-600'
+                        ? 'bg-gradient-to-r from-[#019391] to-[#00dfc3] text-white shadow-lg scale-105'
+                        : 'text-gray-700 hover:bg-teal-50 hover:text-[#019391]'
                     } group flex items-center px-4 py-3 text-sm font-bold rounded-xl transition-all transform hover:scale-105 hover:translate-x-1`}
                   >
                     <item.icon className="mr-3 h-5 w-5" />
@@ -108,26 +108,29 @@ const Layout = ({ children }) => {
               })}
             </nav>
             
-            <div className="flex-shrink-0 flex border-t border-purple-100 p-4 bg-gradient-to-r from-purple-50 to-indigo-50">
+            <div className="flex-shrink-0 flex border-t border-teal-100 p-4 bg-gradient-to-r from-teal-50 to-cyan-50">
               <div className="flex-shrink-0 w-full group block">
-                <div className="flex items-center justify-between">
+                <Link to="/profile" className="flex items-center justify-between hover:bg-white/50 p-2 rounded-xl transition-all">
                   <div className="flex items-center">
-                    <div className="inline-block h-10 w-10 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white flex items-center justify-center font-bold shadow-lg">
+                    <div className="inline-block h-10 w-10 rounded-full bg-gradient-to-r from-[#019391] to-[#00dfc3] text-white flex items-center justify-center font-bold shadow-lg">
                       {user?.nombre?.charAt(0)}{user?.apellido?.charAt(0)}
                     </div>
                     <div className="ml-3">
                       <p className="text-sm font-bold text-gray-800">{user?.nombre} {user?.apellido}</p>
-                      <p className="text-xs text-purple-600 font-medium">{user?.organizacion}</p>
+                      <p className="text-xs text-[#019391] font-medium">{user?.organizacion}</p>
                     </div>
                   </div>
                   <button
-                    onClick={handleLogout}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleLogout();
+                    }}
                     className="p-2 text-gray-400 hover:text-red-600 transition-all transform hover:scale-110 hover:rotate-12"
                     title="Cerrar sesión"
                   >
                     <LogOut className="h-5 w-5" />
                   </button>
-                </div>
+                </Link>
               </div>
             </div>
           </div>
@@ -135,17 +138,17 @@ const Layout = ({ children }) => {
       </div>
 
       <div className="lg:pl-64 flex flex-col flex-1">
-        <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-white/80 backdrop-blur-xl shadow-lg border-b border-purple-100 lg:hidden">
+        <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-white/80 backdrop-blur-xl shadow-lg border-b border-teal-100 lg:hidden">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="px-4 border-r border-purple-100 text-purple-600 hover:bg-purple-50 transition-all"
+            className="px-4 border-r border-teal-100 text-[#019391] hover:bg-teal-50 transition-all"
           >
             <Menu className="h-6 w-6" />
           </button>
           <div className="flex-1 px-4 flex justify-between items-center">
             <div className="flex items-center">
-              <Sparkles className="h-6 w-6 text-purple-600" />
-              <span className="ml-2 text-lg font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">Business Manager</span>
+              <Sparkles className="h-6 w-6 text-[#019391]" />
+              <span className="ml-2 text-lg font-bold bg-gradient-to-r from-[#019391] to-[#00dfc3] bg-clip-text text-transparent">Business Manager</span>
             </div>
             <button
               onClick={handleLogout}

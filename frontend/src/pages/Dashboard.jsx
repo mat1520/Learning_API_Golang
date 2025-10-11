@@ -107,66 +107,66 @@ const Dashboard = () => {
   ];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600 mt-1">Resumen general de tu negocio</p>
+    <div className="space-y-6 animate-fadeIn">
+      <div className="bg-gradient-to-r from-[#019391] to-[#00dfc3] rounded-2xl p-8 text-white shadow-lg">
+        <h1 className="text-4xl font-bold">Dashboard</h1>
+        <p className="text-teal-100 mt-2 text-lg">Resumen general de tu negocio</p>
       </div>
 
-      {/* Stat Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
-          <div key={index} className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow">
+          <div key={index} className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition-all transform hover:scale-105 border border-gray-100">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                <p className="text-2xl font-bold text-gray-900 mt-2">{stat.value}</p>
+                <p className="text-sm font-bold text-gray-600">{stat.title}</p>
+                <p className="text-3xl font-bold text-gray-900 mt-2">{stat.value}</p>
               </div>
-              <div className={`${stat.bgColor} p-3 rounded-lg`}>
-                <stat.icon className={`w-6 h-6 ${stat.textColor}`} />
+              <div className={`${stat.bgColor} p-4 rounded-2xl shadow-sm`}>
+                <stat.icon className={`w-7 h-7 ${stat.textColor}`} />
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Financial Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {financialCards.map((stat, index) => (
-          <div key={index} className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow">
+          <div key={index} className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition-all transform hover:scale-105 border border-gray-100">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                <p className="text-2xl font-bold text-gray-900 mt-2">{stat.value}</p>
+                <p className="text-sm font-bold text-gray-600">{stat.title}</p>
+                <p className="text-3xl font-bold bg-gradient-to-r from-[#019391] to-[#00dfc3] bg-clip-text text-transparent mt-2">{stat.value}</p>
               </div>
-              <div className={`${stat.bgColor} p-3 rounded-lg`}>
-                <stat.icon className={`w-6 h-6 ${stat.textColor}`} />
+              <div className={`${stat.bgColor} p-4 rounded-2xl shadow-sm`}>
+                <stat.icon className={`w-7 h-7 ${stat.textColor}`} />
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Recent Sales */}
-      <div className="bg-white rounded-lg shadow-sm p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">Ventas Recientes</h2>
+      <div className="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+          <ShoppingCart className="w-6 h-6 text-[#019391]" />
+          Ventas Recientes
+        </h2>
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead>
+            <thead className="bg-gradient-to-r from-teal-50 to-cyan-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider rounded-tl-xl">
                   Cliente
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
                   Producto
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
                   Cantidad
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
                   Total
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider rounded-tr-xl">
                   Fecha
                 </th>
               </tr>
@@ -174,17 +174,19 @@ const Dashboard = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {recentSales.length > 0 ? (
                 recentSales.map((sale) => (
-                  <tr key={sale.id}>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <tr key={sale.id} className="hover:bg-teal-50 transition-colors">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                       {sale.cliente_nombre}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                       {sale.producto_nombre}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                      {sale.cantidad}
+                      <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold">
+                        {sale.cantidad}
+                      </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-[#019391]">
                       ${sale.total.toFixed(2)}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
@@ -194,7 +196,7 @@ const Dashboard = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="px-6 py-4 text-center text-gray-500">
+                  <td colSpan="5" className="px-6 py-8 text-center text-gray-500">
                     No hay ventas recientes
                   </td>
                 </tr>
