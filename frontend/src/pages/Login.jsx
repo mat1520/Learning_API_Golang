@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Building2, Mail, Lock, AlertCircle, Sparkles } from 'lucide-react';
+import { Building2, Mail, Lock, AlertCircle, Sparkles, ArrowRight, Eye, EyeOff } from 'lucide-react';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -12,6 +12,7 @@ const Login = () => {
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -41,24 +42,25 @@ const Login = () => {
       <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDEzNGgxMnYxMkgzNnptMjQgMGgxMnYxMkg2MHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-30"></div>
       
       <div className="absolute top-0 left-0 w-72 h-72 bg-[#00dfc3] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#019391] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '1s' }}></div>
+      <div className="absolute top-20 right-20 w-72 h-72 bg-[#019391] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '1s' }}></div>
+      <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#00606c] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '2s' }}></div>
       
       <div className="max-w-md w-full relative z-10 animate-fadeIn">
         <div className="text-center mb-8">
-          <div className="flex justify-center mb-4">
-            <div className="bg-white/20 backdrop-blur-xl p-4 rounded-2xl shadow-2xl border border-white/30 animate-pulse-slow">
-              <Building2 className="w-12 h-12 text-white" />
+          <div className="flex justify-center mb-6">
+            <div className="bg-white/20 backdrop-blur-xl p-5 rounded-3xl shadow-2xl border-2 border-white/30 animate-pulse-slow">
+              <Building2 className="w-14 h-14 text-white drop-shadow-lg" />
             </div>
           </div>
-          <h1 className="text-5xl font-bold text-white mb-2 flex items-center justify-center gap-3">
+          <h1 className="text-5xl font-bold text-white mb-3 flex items-center justify-center gap-3 drop-shadow-lg">
             Business Manager
             <Sparkles className="w-8 h-8 text-[#00dfc3] animate-pulse" />
           </h1>
-          <p className="text-teal-100 text-lg font-medium">Sistema de Gestión Empresarial</p>
+          <p className="text-teal-100 text-lg font-medium drop-shadow">Sistema de Gestión Empresarial</p>
         </div>
 
-        <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-white/50 transform transition-all hover:scale-[1.02]">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-[#019391] to-[#00dfc3] bg-clip-text text-transparent mb-8">
+        <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border-2 border-white/50 transform transition-all hover:scale-[1.01]">
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-[#019391] to-[#00dfc3] bg-clip-text text-transparent mb-8 text-center">
             Iniciar Sesión
           </h2>
           
@@ -95,21 +97,28 @@ const Login = () => {
               <div className="relative group">
                 <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#019391] w-5 h-5 transition-colors group-focus-within:text-[#00dfc3]" />
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-[#00dfc3]/30 focus:border-[#00dfc3] transition-all bg-gray-50 focus:bg-white font-medium"
+                  className="w-full pl-12 pr-12 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-[#00dfc3]/30 focus:border-[#00dfc3] transition-all bg-gray-50 focus:bg-white font-medium"
                   placeholder="••••••••"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-[#019391] transition-colors"
+                >
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
               </div>
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-[#019391] to-[#00dfc3] hover:from-[#00606c] hover:to-[#019391] text-white py-4 rounded-xl transition-all font-bold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 mt-8"
+              className="w-full bg-gradient-to-r from-[#019391] to-[#00dfc3] hover:from-[#00606c] hover:to-[#019391] text-white py-4 rounded-xl transition-all font-bold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 mt-8 group"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -117,7 +126,10 @@ const Login = () => {
                   Iniciando sesión...
                 </span>
               ) : (
-                'Iniciar Sesión'
+                <span className="flex items-center justify-center gap-2">
+                  Iniciar Sesión
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </span>
               )}
             </button>
           </form>
@@ -125,15 +137,16 @@ const Login = () => {
           <div className="mt-8 text-center">
             <p className="text-gray-600 font-medium">
               ¿No tienes cuenta?{' '}
-              <Link to="/register" className="text-[#019391] hover:text-[#00dfc3] font-bold hover:underline transition-all">
+              <Link to="/register" className="text-[#019391] hover:text-[#00dfc3] font-bold hover:underline transition-all inline-flex items-center gap-1">
                 Regístrate aquí
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </p>
           </div>
         </div>
 
         <div className="mt-8 text-center">
-          <p className="text-white/90 text-sm font-medium">2025 Business Manager</p>
+          <p className="text-white/90 text-sm font-medium drop-shadow">2025 Business Manager</p>
         </div>
       </div>
     </div>
