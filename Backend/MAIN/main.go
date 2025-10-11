@@ -81,9 +81,8 @@ func main() {
 		protected.GET("/empleados", handlers.GetEmpleados)
 	}
 
-	fmt.Println("🚀 Business Management SaaS API Server")
-	fmt.Println("📡 Server running on http://localhost:8080")
-	fmt.Println("📚 API Documentation: /api/docs")
+	fmt.Println("Business Management SaaS API Server")
+	fmt.Println("Server running on http://localhost:8080")
 	if err := r.Run(":8080"); err != nil {
 		fmt.Println("Failed to run server:", err)
 	}

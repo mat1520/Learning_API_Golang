@@ -11,7 +11,7 @@ import {
   LogOut,
   Menu,
   X,
-  Building2
+  Sparkles
 } from 'lucide-react';
 
 const Layout = ({ children }) => {
@@ -35,28 +35,29 @@ const Layout = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Mobile sidebar */}
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-purple-50 to-blue-50">
       {sidebarOpen && (
-        <div className="fixed inset-0 flex z-40 lg:hidden">
-          <div className="fixed inset-0 bg-gray-600 bg-opacity-75" onClick={() => setSidebarOpen(false)}></div>
+        <div className="fixed inset-0 flex z-40 lg:hidden animate-fadeIn">
+          <div className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm" onClick={() => setSidebarOpen(false)}></div>
           
-          <div className="relative flex-1 flex flex-col max-w-xs w-full bg-white">
+          <div className="relative flex-1 flex flex-col max-w-xs w-full bg-white/95 backdrop-blur-xl shadow-2xl animate-slideIn">
             <div className="absolute top-0 right-0 -mr-12 pt-2">
               <button
                 onClick={() => setSidebarOpen(false)}
-                className="ml-1 flex items-center justify-center h-10 w-10 rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+                className="ml-1 flex items-center justify-center h-10 w-10 rounded-full bg-white/10 backdrop-blur-lg text-white hover:bg-white/20 transition-all"
               >
-                <X className="h-6 w-6 text-white" />
+                <X className="h-6 w-6" />
               </button>
             </div>
             
             <div className="flex-1 h-0 pt-5 pb-4 overflow-y-auto">
-              <div className="flex-shrink-0 flex items-center px-4">
-                <Building2 className="h-8 w-8 text-primary-600" />
-                <span className="ml-2 text-xl font-bold text-gray-900">Business Manager</span>
+              <div className="flex-shrink-0 flex items-center px-4 mb-6">
+                <div className="bg-gradient-to-r from-purple-600 to-indigo-600 p-2 rounded-xl">
+                  <Sparkles className="h-6 w-6 text-white" />
+                </div>
+                <span className="ml-3 text-xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">Business Manager</span>
               </div>
-              <nav className="mt-5 px-2 space-y-1">
+              <nav className="mt-5 px-2 space-y-2">
                 {navigation.map((item) => {
                   const isActive = location.pathname === item.href;
                   return (
@@ -65,9 +66,9 @@ const Layout = ({ children }) => {
                       to={item.href}
                       className={`${
                         isActive
-                          ? 'bg-primary-50 text-primary-600'
-                          : 'text-gray-600 hover:bg-gray-50'
-                      } group flex items-center px-4 py-2 text-base font-medium rounded-lg transition-colors`}
+                          ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg'
+                          : 'text-gray-700 hover:bg-purple-50'
+                      } group flex items-center px-4 py-3 text-base font-medium rounded-xl transition-all transform hover:translate-x-2`}
                     >
                       <item.icon className="mr-3 h-6 w-6" />
                       {item.name}
@@ -80,15 +81,14 @@ const Layout = ({ children }) => {
         </div>
       )}
 
-      {/* Desktop sidebar */}
-      <div className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white border-r border-gray-200">
+      <div className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white/80 backdrop-blur-xl border-r border-purple-100 shadow-xl">
         <div className="flex-1 flex flex-col min-h-0">
-          <div className="flex items-center h-16 flex-shrink-0 px-4 bg-white border-b border-gray-200">
-            <Building2 className="h-8 w-8 text-primary-600" />
-            <span className="ml-2 text-xl font-bold text-gray-900">Business Manager</span>
+          <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gradient-to-r from-purple-600 to-indigo-600">
+            <Sparkles className="h-8 w-8 text-white" />
+            <span className="ml-3 text-xl font-bold text-white">Business Manager</span>
           </div>
           <div className="flex-1 flex flex-col overflow-y-auto">
-            <nav className="flex-1 px-2 py-4 space-y-1">
+            <nav className="flex-1 px-3 py-6 space-y-2">
               {navigation.map((item) => {
                 const isActive = location.pathname === item.href;
                 return (
@@ -97,9 +97,9 @@ const Layout = ({ children }) => {
                     to={item.href}
                     className={`${
                       isActive
-                        ? 'bg-primary-50 text-primary-600'
-                        : 'text-gray-600 hover:bg-gray-50'
-                    } group flex items-center px-4 py-2 text-sm font-medium rounded-lg transition-colors`}
+                        ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg scale-105'
+                        : 'text-gray-700 hover:bg-purple-50 hover:text-purple-600'
+                    } group flex items-center px-4 py-3 text-sm font-bold rounded-xl transition-all transform hover:scale-105 hover:translate-x-1`}
                   >
                     <item.icon className="mr-3 h-5 w-5" />
                     {item.name}
@@ -108,21 +108,21 @@ const Layout = ({ children }) => {
               })}
             </nav>
             
-            <div className="flex-shrink-0 flex border-t border-gray-200 p-4">
+            <div className="flex-shrink-0 flex border-t border-purple-100 p-4 bg-gradient-to-r from-purple-50 to-indigo-50">
               <div className="flex-shrink-0 w-full group block">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
-                    <div className="inline-block h-9 w-9 rounded-full bg-primary-600 text-white flex items-center justify-center">
+                    <div className="inline-block h-10 w-10 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white flex items-center justify-center font-bold shadow-lg">
                       {user?.nombre?.charAt(0)}{user?.apellido?.charAt(0)}
                     </div>
                     <div className="ml-3">
-                      <p className="text-sm font-medium text-gray-700">{user?.nombre} {user?.apellido}</p>
-                      <p className="text-xs text-gray-500">{user?.organizacion}</p>
+                      <p className="text-sm font-bold text-gray-800">{user?.nombre} {user?.apellido}</p>
+                      <p className="text-xs text-purple-600 font-medium">{user?.organizacion}</p>
                     </div>
                   </div>
                   <button
                     onClick={handleLogout}
-                    className="p-2 text-gray-400 hover:text-gray-600 transition-colors"
+                    className="p-2 text-gray-400 hover:text-red-600 transition-all transform hover:scale-110 hover:rotate-12"
                     title="Cerrar sesión"
                   >
                     <LogOut className="h-5 w-5" />
@@ -134,23 +134,22 @@ const Layout = ({ children }) => {
         </div>
       </div>
 
-      {/* Main content */}
       <div className="lg:pl-64 flex flex-col flex-1">
-        <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-white shadow lg:hidden">
+        <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-white/80 backdrop-blur-xl shadow-lg border-b border-purple-100 lg:hidden">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="px-4 border-r border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
+            className="px-4 border-r border-purple-100 text-purple-600 hover:bg-purple-50 transition-all"
           >
             <Menu className="h-6 w-6" />
           </button>
           <div className="flex-1 px-4 flex justify-between items-center">
             <div className="flex items-center">
-              <Building2 className="h-6 w-6 text-primary-600" />
-              <span className="ml-2 text-lg font-bold text-gray-900">Business Manager</span>
+              <Sparkles className="h-6 w-6 text-purple-600" />
+              <span className="ml-2 text-lg font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">Business Manager</span>
             </div>
             <button
               onClick={handleLogout}
-              className="p-2 text-gray-400 hover:text-gray-600"
+              className="p-2 text-gray-400 hover:text-red-600 transition-all"
             >
               <LogOut className="h-5 w-5" />
             </button>
