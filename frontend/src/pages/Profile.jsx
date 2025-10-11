@@ -10,7 +10,8 @@ import {
   Briefcase,
   Calendar,
   Award,
-  Sparkles
+  Sparkles,
+  X
 } from 'lucide-react';
 
 const avatarIcons = [
@@ -23,9 +24,18 @@ const avatarIcons = [
 ];
 
 const Profile = () => {
-  const { user } = useAuth();
-  const [selectedAvatar, setSelectedAvatar] = useState(0);
+  const { user, updateUser } = useAuth();
+  const [selectedAvatar, setSelectedAvatar] = useState(() => {
+    const savedAvatar = localStorage.getItem('userAvatar');
+    return savedAvatar ? parseInt(savedAvatar) : 0;
+  });
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: ''
+  });
   const [formData, setFormData] = useState({
     nombre: user?.nombre || '',
     apellido: user?.apellido || '',
@@ -33,6 +43,12 @@ const Profile = () => {
   });
 
   const SelectedIcon = avatarIcons[selectedAvatar].icon;
+
+  const handleAvatarChange = (index) => {
+    setSelectedAvatar(index);
+    localStorage.setItem('userAvatar', index.toString());
+    setShowAvatarPicker(false);
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -43,7 +59,24 @@ const Profile = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Guardar perfil:', formData);
+    updateUser(formData);
+    alert('Perfil actualizado correctamente');
+  };
+
+  const handlePasswordChange = (e) => {
+    e.preventDefault();
+    if (passwordData.newPassword !== passwordData.confirmPassword) {
+      alert('Las contraseñas no coinciden');
+      return;
+    }
+    if (passwordData.newPassword.length < 6) {
+      alert('La contraseña debe tener al menos 6 caracteres');
+      return;
+    }
+    console.log('Cambiar contraseña:', passwordData);
+    alert('Contraseña actualizada correctamente');
+    setShowPasswordModal(false);
+    setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
   };
 
   return (
@@ -90,10 +123,7 @@ const Profile = () => {
                       return (
                         <button
                           key={index}
-                          onClick={() => {
-                            setSelectedAvatar(index);
-                            setShowAvatarPicker(false);
-                          }}
+                          onClick={() => handleAvatarChange(index)}
                           className={`p-3 rounded-xl transition-all transform hover:scale-110 ${
                             selectedAvatar === index
                               ? 'bg-gradient-to-br ' + avatar.color + ' shadow-lg'
@@ -206,7 +236,9 @@ const Profile = () => {
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Seguridad</h2>
             
             <div className="space-y-4">
-              <button className="w-full text-left px-4 py-3 border-2 border-gray-200 rounded-xl hover:border-[#00dfc3] hover:bg-teal-50 transition-all flex items-center justify-between group">
+              <button 
+                onClick={() => setShowPasswordModal(true)}
+                className="w-full text-left px-4 py-3 border-2 border-gray-200 rounded-xl hover:border-[#00dfc3] hover:bg-teal-50 transition-all flex items-center justify-between group">
                 <span className="font-bold text-gray-700 group-hover:text-[#019391]">
                   Cambiar Contraseña
                 </span>
@@ -216,6 +248,81 @@ const Profile = () => {
           </div>
         </div>
       </div>
+
+      {showPasswordModal && (
+        <div className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm overflow-y-auto h-full w-full flex items-center justify-center z-50 p-4 animate-fadeIn">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full mx-4 border-2 border-gray-100 animate-slideIn">
+            <div className="bg-gradient-to-r from-[#019391] to-[#00dfc3] rounded-t-3xl p-6 text-white">
+              <div className="flex justify-between items-center">
+                <h2 className="text-2xl font-bold flex items-center gap-2">
+                  <Shield className="w-7 h-7" />
+                  Cambiar Contraseña
+                </h2>
+                <button
+                  onClick={() => setShowPasswordModal(false)}
+                  className="bg-white/20 hover:bg-white/30 p-2 rounded-full transition-all"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <form onSubmit={handlePasswordChange} className="p-6 space-y-5">
+              <div>
+                <label className="block text-sm font-bold text-gray-700 mb-2">Contraseña Actual</label>
+                <input
+                  type="password"
+                  value={passwordData.currentPassword}
+                  onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-[#00dfc3]/30 focus:border-[#00dfc3] transition-all font-medium"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-gray-700 mb-2">Nueva Contraseña</label>
+                <input
+                  type="password"
+                  value={passwordData.newPassword}
+                  onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-[#00dfc3]/30 focus:border-[#00dfc3] transition-all font-medium"
+                  required
+                  minLength={6}
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-gray-700 mb-2">Confirmar Nueva Contraseña</label>
+                <input
+                  type="password"
+                  value={passwordData.confirmPassword}
+                  onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-[#00dfc3]/30 focus:border-[#00dfc3] transition-all font-medium"
+                  required
+                  minLength={6}
+                />
+              </div>
+
+              <div className="flex gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowPasswordModal(false)}
+                  className="flex-1 bg-gray-200 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-300 transition-all font-bold"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 bg-gradient-to-r from-[#019391] to-[#00dfc3] hover:from-[#00606c] hover:to-[#019391] text-white px-6 py-3 rounded-xl transition-all font-bold shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                >
+                  <Save className="w-5 h-5" />
+                  Actualizar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

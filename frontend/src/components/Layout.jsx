@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -11,14 +11,38 @@ import {
   LogOut,
   Menu,
   X,
-  Sparkles
+  Sparkles,
+  User,
+  Briefcase,
+  Award,
+  Shield,
+  Building2
 } from 'lucide-react';
+
+const avatarIcons = [
+  { icon: User, color: 'from-blue-500 to-blue-600' },
+  { icon: Briefcase, color: 'from-purple-500 to-purple-600' },
+  { icon: Award, color: 'from-yellow-500 to-yellow-600' },
+  { icon: Shield, color: 'from-green-500 to-green-600' },
+  { icon: Sparkles, color: 'from-pink-500 to-pink-600' },
+  { icon: Building2, color: 'from-indigo-500 to-indigo-600' },
+];
 
 const Layout = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [selectedAvatar, setSelectedAvatar] = useState(0);
+
+  useEffect(() => {
+    const savedAvatar = localStorage.getItem('userAvatar');
+    if (savedAvatar) {
+      setSelectedAvatar(parseInt(savedAvatar));
+    }
+  }, []);
+
+  const AvatarIcon = avatarIcons[selectedAvatar].icon;
 
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
@@ -112,8 +136,8 @@ const Layout = ({ children }) => {
               <div className="flex-shrink-0 w-full group block">
                 <Link to="/profile" className="flex items-center justify-between hover:bg-white/50 p-2 rounded-xl transition-all">
                   <div className="flex items-center">
-                    <div className="inline-block h-10 w-10 rounded-full bg-gradient-to-r from-[#019391] to-[#00dfc3] text-white flex items-center justify-center font-bold shadow-lg">
-                      {user?.nombre?.charAt(0)}{user?.apellido?.charAt(0)}
+                    <div className={`inline-block h-10 w-10 rounded-full bg-gradient-to-br ${avatarIcons[selectedAvatar].color} flex items-center justify-center shadow-lg`}>
+                      <AvatarIcon className="w-5 h-5 text-white" />
                     </div>
                     <div className="ml-3">
                       <p className="text-sm font-bold text-gray-800">{user?.nombre} {user?.apellido}</p>

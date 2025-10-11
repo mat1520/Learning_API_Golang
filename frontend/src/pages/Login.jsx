@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Building2, Mail, Lock, AlertCircle, Sparkles, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Building2, Mail, Lock, AlertCircle, Sparkles, ArrowRight, Eye, EyeOff, User } from 'lucide-react';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -13,6 +13,20 @@ const Login = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [isCheckingEmail, setIsCheckingEmail] = useState(false);
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
+  const [eyePosition, setEyePosition] = useState(0);
+  const emailInputRef = useRef(null);
+
+  useEffect(() => {
+    if (isCheckingEmail && emailInputRef.current) {
+      const inputWidth = emailInputRef.current.offsetWidth;
+      const emailLength = formData.email.length;
+      const maxPosition = 30;
+      const position = Math.min((emailLength / 20) * maxPosition, maxPosition);
+      setEyePosition(position);
+    }
+  }, [formData.email, isCheckingEmail]);
 
   const handleChange = (e) => {
     setFormData({
@@ -60,6 +74,48 @@ const Login = () => {
         </div>
 
         <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border-2 border-white/50 transform transition-all hover:scale-[1.01]">
+          <div className="flex justify-center mb-6">
+            <div className="relative w-32 h-32">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#019391] to-[#00dfc3] rounded-full shadow-2xl flex items-center justify-center transition-all duration-300">
+                {isPasswordFocused ? (
+                  <div className="flex gap-4">
+                    <div className="w-12 h-16 bg-white rounded-full flex items-center justify-center shadow-inner transform -rotate-12 transition-all duration-300">
+                      <div className="w-3 h-3 bg-[#019391] rounded-full"></div>
+                    </div>
+                    <div className="w-12 h-16 bg-white rounded-full flex items-center justify-center shadow-inner transform rotate-12 transition-all duration-300">
+                      <div className="w-3 h-3 bg-[#019391] rounded-full"></div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex gap-6">
+                    <div className="relative w-8 h-8 bg-white rounded-full shadow-inner flex items-center justify-center transition-all duration-300">
+                      <div 
+                        className="w-3 h-3 bg-[#019391] rounded-full transition-all duration-200"
+                        style={{ transform: `translateX(${eyePosition}%)` }}
+                      ></div>
+                    </div>
+                    <div className="relative w-8 h-8 bg-white rounded-full shadow-inner flex items-center justify-center transition-all duration-300">
+                      <div 
+                        className="w-3 h-3 bg-[#019391] rounded-full transition-all duration-200"
+                        style={{ transform: `translateX(${eyePosition}%)` }}
+                      ></div>
+                    </div>
+                  </div>
+                )}
+              </div>
+              
+              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-2">
+                <div className={`w-16 h-8 bg-gradient-to-b from-[#019391] to-[#00dfc3] rounded-t-full transition-all duration-300 ${
+                  loading ? 'animate-pulse' : error ? 'bg-red-500' : ''
+                }`}>
+                  {!error && !loading && (
+                    <div className="w-12 h-4 bg-white/30 rounded-full mx-auto mt-2"></div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
           <h2 className="text-3xl font-bold bg-gradient-to-r from-[#019391] to-[#00dfc3] bg-clip-text text-transparent mb-8 text-center">
             Iniciar Sesión
           </h2>
@@ -79,10 +135,13 @@ const Login = () => {
               <div className="relative group">
                 <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#019391] w-5 h-5 transition-colors group-focus-within:text-[#00dfc3]" />
                 <input
+                  ref={emailInputRef}
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
+                  onFocus={() => setIsCheckingEmail(true)}
+                  onBlur={() => setIsCheckingEmail(false)}
                   className="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-[#00dfc3]/30 focus:border-[#00dfc3] transition-all bg-gray-50 focus:bg-white font-medium"
                   placeholder="tu@email.com"
                   required
@@ -101,6 +160,8 @@ const Login = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
+                  onFocus={() => setIsPasswordFocused(true)}
+                  onBlur={() => setIsPasswordFocused(false)}
                   className="w-full pl-12 pr-12 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-[#00dfc3]/30 focus:border-[#00dfc3] transition-all bg-gray-50 focus:bg-white font-medium"
                   placeholder="••••••••"
                   required
