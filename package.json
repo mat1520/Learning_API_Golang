@@ -1,0 +1,22 @@
+{
+  "name": "business-management-saas",
+  "version": "2.0.0",
+  "description": "Sistema completo de gestión empresarial SaaS con Golang y React",
+  "scripts": {
+    "dev:backend": "cd Backend/MAIN && go run main.go",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:backend": "go build -o bin/server Backend/MAIN/main.go",
+    "build:frontend": "cd frontend && npm run build",
+    "install:frontend": "cd frontend && npm install",
+    "start": "./start.sh"
+  },
+  "keywords": [
+    "saas",
+    "golang",
+    "react",
+    "business-management",
+    "crm"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
