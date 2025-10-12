@@ -29,7 +29,7 @@ func Register(c *gin.Context) {
 		return
 	}
 	if exists {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Email already registered"})
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Este correo electrónico ya está registrado"})
 		return
 	}
 
@@ -125,18 +125,18 @@ func Login(c *gin.Context) {
 	)
 
 	if err == sql.ErrNoRows {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "No existe una cuenta con este correo electrónico"})
 		return
 	}
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error"})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error en la base de datos"})
 		return
 	}
 
 	// Verify password
 	err = bcrypt.CompareHashAndPassword([]byte(password), []byte(input.Password))
 	if err != nil {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Contraseña incorrecta"})
 		return
 	}
 
