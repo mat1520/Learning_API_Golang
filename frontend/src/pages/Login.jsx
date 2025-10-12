@@ -53,12 +53,6 @@ const Login = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#00606c] via-[#019391] to-[#00dfc3] flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDEzNGgxMnYxMkgzNnptMjQgMGgxMnYxMkg2MHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-30"></div>
-      
-      <div className="absolute top-0 left-0 w-72 h-72 bg-[#00dfc3] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
-      <div className="absolute top-20 right-20 w-72 h-72 bg-[#019391] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '1s' }}></div>
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#00606c] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '2s' }}></div>
-      
       <div className="max-w-md w-full relative z-10 animate-fadeIn">
         <div className="text-center mb-8">
           <div className="flex justify-center mb-6">
@@ -75,42 +69,84 @@ const Login = () => {
 
         <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border-2 border-white/50 transform transition-all hover:scale-[1.01]">
           <div className="flex justify-center mb-6">
-            <div className="relative w-32 h-32">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#019391] to-[#00dfc3] rounded-full shadow-2xl flex items-center justify-center transition-all duration-300">
+            <div className="relative w-40 h-40 transform hover:scale-105 transition-transform duration-300">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#019391] via-[#00dfc3] to-[#019391] rounded-full shadow-2xl flex items-center justify-center transition-all duration-500">
+                <div className="absolute inset-2 bg-gradient-to-br from-white/10 to-transparent rounded-full"></div>
+                
                 {isPasswordFocused ? (
-                  <div className="flex gap-4">
-                    <div className="w-12 h-16 bg-white rounded-full flex items-center justify-center shadow-inner transform -rotate-12 transition-all duration-300">
-                      <div className="w-3 h-3 bg-[#019391] rounded-full"></div>
+                  <div className="flex gap-6 items-center">
+                    <div className="relative">
+                      <div className="w-14 h-20 bg-gradient-to-br from-white to-gray-100 rounded-full flex items-center justify-center shadow-lg transform -rotate-15 transition-all duration-500 animate-pulse">
+                        <div className="w-4 h-4 bg-gradient-to-br from-[#019391] to-[#00dfc3] rounded-full shadow-inner"></div>
+                      </div>
+                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-white rounded-full shadow-md"></div>
                     </div>
-                    <div className="w-12 h-16 bg-white rounded-full flex items-center justify-center shadow-inner transform rotate-12 transition-all duration-300">
-                      <div className="w-3 h-3 bg-[#019391] rounded-full"></div>
+                    <div className="relative">
+                      <div className="w-14 h-20 bg-gradient-to-br from-white to-gray-100 rounded-full flex items-center justify-center shadow-lg transform rotate-15 transition-all duration-500 animate-pulse">
+                        <div className="w-4 h-4 bg-gradient-to-br from-[#019391] to-[#00dfc3] rounded-full shadow-inner"></div>
+                      </div>
+                      <div className="absolute -top-1 -left-1 w-5 h-5 bg-white rounded-full shadow-md"></div>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex gap-6">
-                    <div className="relative w-8 h-8 bg-white rounded-full shadow-inner flex items-center justify-center transition-all duration-300">
-                      <div 
-                        className="w-3 h-3 bg-[#019391] rounded-full transition-all duration-200"
-                        style={{ transform: `translateX(${eyePosition}%)` }}
-                      ></div>
+                  <div className="flex gap-8">
+                    <div className="relative group">
+                      <div className="w-10 h-10 bg-gradient-to-br from-white to-gray-50 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                        <div className="absolute inset-1 bg-gradient-to-br from-white/50 to-transparent rounded-full"></div>
+                        <div 
+                          className="w-4 h-4 bg-gradient-to-br from-[#019391] to-[#00606c] rounded-full shadow-md transition-all duration-300 ease-out"
+                          style={{ transform: `translate(${eyePosition * 0.15}px, ${eyePosition * 0.05}px)` }}
+                        >
+                          <div className="w-1.5 h-1.5 bg-white rounded-full absolute top-1 left-1 opacity-80"></div>
+                        </div>
+                      </div>
                     </div>
-                    <div className="relative w-8 h-8 bg-white rounded-full shadow-inner flex items-center justify-center transition-all duration-300">
-                      <div 
-                        className="w-3 h-3 bg-[#019391] rounded-full transition-all duration-200"
-                        style={{ transform: `translateX(${eyePosition}%)` }}
-                      ></div>
+                    <div className="relative group">
+                      <div className="w-10 h-10 bg-gradient-to-br from-white to-gray-50 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                        <div className="absolute inset-1 bg-gradient-to-br from-white/50 to-transparent rounded-full"></div>
+                        <div 
+                          className="w-4 h-4 bg-gradient-to-br from-[#019391] to-[#00606c] rounded-full shadow-md transition-all duration-300 ease-out"
+                          style={{ transform: `translate(${eyePosition * 0.15}px, ${eyePosition * 0.05}px)` }}
+                        >
+                          <div className="w-1.5 h-1.5 bg-white rounded-full absolute top-1 left-1 opacity-80"></div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}
               </div>
               
-              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-2">
-                <div className={`w-16 h-8 bg-gradient-to-b from-[#019391] to-[#00dfc3] rounded-t-full transition-all duration-300 ${
-                  loading ? 'animate-pulse' : error ? 'bg-red-500' : ''
+              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-3">
+                <div className={`w-20 h-10 bg-gradient-to-b from-[#019391] via-[#00dfc3] to-[#019391] rounded-t-full transition-all duration-500 shadow-xl ${
+                  loading ? 'scale-110 animate-pulse' : error ? 'bg-gradient-to-b from-red-500 to-red-600' : ''
                 }`}>
                   {!error && !loading && (
-                    <div className="w-12 h-4 bg-white/30 rounded-full mx-auto mt-2"></div>
+                    <div className="relative">
+                      <div className="w-14 h-5 bg-white/40 rounded-full mx-auto mt-2.5 shadow-inner"></div>
+                      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-white/60 rounded-full"></div>
+                    </div>
                   )}
+                  {loading && (
+                    <div className="flex justify-center items-center h-full">
+                      <div className="w-3 h-3 bg-white rounded-full animate-bounce"></div>
+                    </div>
+                  )}
+                  {error && (
+                    <div className="flex justify-center items-center h-full">
+                      <div className="w-10 h-2 bg-white/60 rounded-full"></div>
+                    </div>
+                  )}
+                </div>
+              </div>
+              
+              <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
+                <div className="flex gap-3">
+                  <div className={`w-3 h-6 bg-gradient-to-br from-[#019391] to-[#00dfc3] rounded-full shadow-lg transition-all duration-500 ${
+                    isCheckingEmail ? 'rotate-12 scale-110' : ''
+                  }`}></div>
+                  <div className={`w-3 h-6 bg-gradient-to-br from-[#019391] to-[#00dfc3] rounded-full shadow-lg transition-all duration-500 ${
+                    isCheckingEmail ? '-rotate-12 scale-110' : ''
+                  }`}></div>
                 </div>
               </div>
             </div>
