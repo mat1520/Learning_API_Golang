@@ -23,4 +23,7 @@ yarn-debug.log*p
 .env.*.test.local
 .env.*.production.local
 bin/
-Backend/MAIN/empresa.db
+empresa.db
+*.sqlite
+*.sqlite3
+*.db

@@ -1,0 +1,22 @@
+# Backend
+Backend/MAIN/main
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Frontend
+frontend/node_modules
+frontend/dist
+frontend/.vite
+frontend/.env
+
+# General
+.git
+.gitignore
+*.md
+.DS_Store
+*.log
+data/
